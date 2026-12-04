@@ -1929,12 +1929,15 @@ document.getElementById('dlMatrixBtn').addEventListener('click', async () => {
   const btn = document.getElementById('dlMatrixBtn');
   try {
     const dataUrl = await loadMatrixGraphic();
+    if (!dataUrl) throw new Error('matrix graphic did not load');
+    const url = URL.createObjectURL(matrixFile(dataUrl));
     const a = document.createElement('a');
-    a.href = dataUrl;
+    a.href = url;
     a.download = MATRIX_FILENAME;
     document.body.appendChild(a);
     a.click();
     a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
   } catch (e) {
     const orig = btn.innerHTML;
     btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Try again';
