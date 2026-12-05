@@ -1930,7 +1930,18 @@ document.getElementById('dlMatrixBtn').addEventListener('click', async () => {
   try {
     const dataUrl = await loadMatrixGraphic();
     if (!dataUrl) throw new Error('matrix graphic did not load');
-    const url = URL.createObjectURL(matrixFile(dataUrl));
+    const file = matrixFile(dataUrl);
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS && navigator.canShare && navigator.canShare({files: [file]})) {
+      try {
+        await navigator.share({files: [file], title: MATRIX_TITLE});
+        return;
+      } catch (shareErr) {
+        if (shareErr && shareErr.name === 'AbortError') return;
+      }
+    }
+    const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url;
     a.download = MATRIX_FILENAME;
