@@ -1,6 +1,6 @@
 /* PLURderapolis offline support: keeps the crisis pages usable with zero bars.
-   Version the cache name when the precached pages change so updates propagate. */
-const CACHE_NAME = 'plurderapolis-v132';
+   Batch 4 live: cache v133. */
+const CACHE_NAME = 'plurderapolis-v133';
 
 // The pages someone might need at a festival with no signal.
 const PRECACHE_URLS = [
@@ -33,13 +33,16 @@ const PRECACHE_URLS = [
   '/psychedelics.html',
   '/start.html',
   '/install.html',
-  '/sober.html'
+  '/sober.html',
+  '/images/logo-small.svg',
+  '/favicon.svg',
+  '/images/ride-map.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u))))
       .then(() => self.skipWaiting())
       .catch(() => { /* first visit on flaky connection: try again next time */ })
   );
@@ -58,25 +61,34 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  const sameOrigin = url.origin === self.location.origin;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        // Runtime-cache same-origin page navigations so more of the site
-        // becomes available offline the more it's used.
-        if (url.origin === self.location.origin && event.request.mode === 'navigate') {
+  if (event.request.mode === 'navigate') {
+    // Network-first for pages: fresh crisis content when online, cache offline.
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        if (sameOrigin && response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => {
-        // Offline and not cached: show the offline fallback for page loads.
-        if (event.request.mode === 'navigate') {
-          return caches.match('/offline.html');
+      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match('/offline.html')))
+    );
+    return;
+  }
+
+  // Cache-first for subresources; runtime-cache same-origin assets on first
+  // use (matrix picture, lockscreen picture, logos) so they work offline after.
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        if (sameOrigin && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
-        return new Response('', { status: 504, statusText: 'Offline' });
-      });
+        return response;
+      }).catch(() => new Response('', { status: 504, statusText: 'Offline' }));
     })
   );
 });
