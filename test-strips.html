@@ -169,6 +169,7 @@
 </head>
 <body>
 
+
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <header class="ph-bar">
     <a class="ph-brand" href="/"><img src="https://plurderapolis.org/images/logo-clean.svg" alt="" width="26" height="26" style="height:26px;width:26px;vertical-align:-6px;margin-right:6px"> <span class="ph-plur">PLUR</span>derapolis</a>
@@ -211,12 +212,12 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <h3>Sample + water in a clean container</h3>
-          <p>Put at least 10mg in, about enough to cover Lincoln's hair on a penny. Add water and mix well:</p>
+          <p>Powder: put at least 10 mg in, about enough to cover Lincoln's hair on a penny. Add water and mix well:</p>
           <ul>
             <li><strong>Fentanyl strips:</strong> 1 teaspoon of water per 10 mg for most substances; 2 teaspoons per 10 mg for meth or MDMA, which can false-positive when too concentrated.</li>
             <li><strong>Xylazine strips:</strong> 10 mg in 1 teaspoon of water, and only on opioid samples; ketamine and lidocaine can false-positive a xylazine strip.</li>
           </ul>
-          <p class="fine">Mix thoroughly. Fentanyl does not spread evenly, so the bit you test has to represent the whole bag.</p>
+          <p><strong>Pill: crush the whole pill, mix, dissolve in about 1/4 cup water (1/2 cup for a pressed ecstasy pill), then dip. Powder: keep the ratio — 10 mg per teaspoon; more powder needs proportionally more water or the result can be falsely positive; too much water can be falsely negative.</strong></p><p class="fine">Mix thoroughly. Fentanyl does not spread evenly, so the bit you test has to represent the whole bag.</p>
         </div>
       </div>
     </div>
@@ -258,6 +259,11 @@
     <div class="section">
       <span class="eyebrow">4 · Read</span>
       <h2><i class="fas fa-eye"></i> Tap what you see</h2>
+      <p><strong>Which strip did you use?</strong> Pick it first so the result below names the right substance:</p>
+      <div class="read-grid" style="grid-template-columns:1fr 1fr" role="group" aria-label="Choose strip type">
+        <button class="read-card strip-type selected" type="button" data-strip="fentanyl" aria-pressed="true"><h3>Fentanyl strip</h3><p>Result names fentanyl</p></button>
+        <button class="read-card strip-type" type="button" data-strip="xylazine" aria-pressed="false"><h3>Xylazine strip</h3><p>Result names xylazine</p></button>
+      </div>
       <p>Heads up: strips read <strong>backwards</strong> from pregnancy or COVID tests. Tap the result that matches your strip:</p>
       <div class="read-grid" id="read-grid">
         <button class="read-card" data-result="negative">
@@ -277,12 +283,12 @@
         </button>
       </div>
       <div class="read-result negative" id="read-negative">
-        <strong><i class="fas fa-check-circle"></i> Negative: no fentanyl detected</strong>
-        <p style="margin:0">Two lines means the strip did not detect fentanyl in your sample, even if the second line is faint. Still: it only tested the bit you mixed, and it says nothing about xylazine or anything else. Stay cautious.</p>
+        <strong><i class="fas fa-check-circle"></i> <span id="read-negative-title">Negative: no fentanyl detected</span></strong>
+        <p style="margin:0" id="read-negative-body">Two lines means the strip did not detect fentanyl in your sample, even if the second line is faint. Still: it only tested the bit you mixed, and it says nothing about xylazine or anything else. Stay cautious.</p>
       </div>
       <div class="read-result positive" id="read-positive">
-        <strong><i class="fas fa-exclamation-triangle"></i> Positive: fentanyl present</strong>
-        <p style="margin:0 0 .6rem">One line means fentanyl was detected. Treat the whole batch as contaminated.</p>
+        <strong><i class="fas fa-exclamation-triangle"></i> <span id="read-positive-title">Positive: fentanyl present</span></strong>
+        <p style="margin:0 0 .6rem" id="read-positive-body">One line means fentanyl was detected. Treat the whole batch as contaminated.</p>
         <p style="margin:0">Safest move is not using it. If you do: don't use alone, have naloxone ready and someone nearby who knows the signs. See our <a href="https://plurderapolis.org/overdose.html">overdose page</a>.</p>
       </div>
       <div class="read-result invalid" id="read-invalid">
@@ -296,7 +302,7 @@
         <h3><i class="fas fa-triangle-exclamation"></i> What strips can't do</h3>
         <ul>
           <li><strong>No amount info.</strong> A strip says present or not present, never how much.</li>
-          <li><strong>Carfentanil.</strong> Carfentanil, a fentanyl analog far more potent than fentanyl, has been detected in Minnesota specimens in 2025 and 2026. Fentanyl test strips detect carfentanil, but a strip cannot tell you how much of anything is present, and potency this high is one more reason a negative strip is not a green light and naloxone plus rescue breathing matter.</li>
+          <li><strong>Carfentanil.</strong> Carfentanil, a fentanyl analog far more potent than fentanyl, has been detected in Minnesota specimens in 2025 and 2026. Fentanyl test strips may miss carfentanil and some other analogues, and no strip can tell you how much of anything is present. A negative strip is not a green light; naloxone plus rescue breathing still matter. Potency this high is one more reason to carry naloxone every time.</li>
           <li><strong>Negative is not a green light.</strong> It only tested the sample you mixed, and mixing matters.</li>
           <li><strong>Won't catch everything.</strong> Fentanyl strips miss xylazine and won't reliably catch everything else in the supply. That's what the xylazine strip is for. They also miss orphines, a newer class of synthetic opioids now confirmed in Minnesota samples; no test strip detects orphines yet, including cychlorphine, the strongest one spreading nationally.</li>
           <li><strong>Xylazine strips do not detect medetomidine</strong> ('rhino tranq'), a different sedative now found in Minnesota fentanyl. A negative xylazine strip does not rule out medetomidine.</li>
@@ -401,7 +407,7 @@
 
     // Result reader: tap what you see
     (function(){
-      var cards = document.querySelectorAll('.read-card');
+      var cards = document.querySelectorAll('.read-card[data-result]');
       var panels = {
         negative: document.getElementById('read-negative'),
         positive: document.getElementById('read-positive'),
@@ -411,6 +417,36 @@
         Object.keys(panels).forEach(function(k){ panels[k].classList.remove('show'); });
         cards.forEach(function(c){ c.classList.remove('selected'); });
       }
+      var stripBtns = document.querySelectorAll('.strip-type');
+      var stripCopy = {
+        fentanyl: {
+          negTitle: 'Negative: no fentanyl detected',
+          negBody: 'Two lines means the strip did not detect fentanyl in your sample, even if the second line is faint. Still: it only tested the bit you mixed, and it says nothing about xylazine or anything else. Stay cautious.',
+          posTitle: 'Positive: fentanyl present',
+          posBody: 'One line means fentanyl was detected. Treat the whole batch as contaminated.'
+        },
+        xylazine: {
+          negTitle: 'Negative: no xylazine detected',
+          negBody: 'Two lines means the strip did not detect xylazine in your sample, even if the second line is faint. Still: it only tested the bit you mixed, and it says nothing about fentanyl, medetomidine, or anything else. Stay cautious.',
+          posTitle: 'Positive: xylazine present',
+          posBody: 'One line means xylazine was detected. Treat the whole batch as containing xylazine. Naloxone does not reverse xylazine, but give it anyway if an opioid might be involved, and be ready to give rescue breaths.'
+        }
+      };
+      function setStrip(name){
+        var copy = stripCopy[name] || stripCopy.fentanyl;
+        document.getElementById('read-negative-title').textContent = copy.negTitle;
+        document.getElementById('read-negative-body').textContent = copy.negBody;
+        document.getElementById('read-positive-title').textContent = copy.posTitle;
+        document.getElementById('read-positive-body').textContent = copy.posBody;
+        stripBtns.forEach(function(b){
+          var on = b.getAttribute('data-strip') === name;
+          b.classList.toggle('selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      stripBtns.forEach(function(b){
+        b.addEventListener('click', function(){ setStrip(b.getAttribute('data-strip')); });
+      });
       cards.forEach(function(card){
         card.addEventListener('click', function(){
           var was = card.classList.contains('selected');

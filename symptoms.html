@@ -405,6 +405,7 @@
 <style data-audit-g="tap-focus">.ph-bar .ph-links a{padding:.8rem .65rem;min-height:44px;display:inline-flex;align-items:center}.ph-bar .ph-brand{min-height:44px;display:inline-flex;align-items:center}.ph-bar .mobile-nav-btn{min-width:44px;min-height:44px}.qt-pill{min-height:44px}.action-pill,.saved-text-btn,.cta-btn{min-height:44px}:focus-visible{outline:2px solid #00f7e0;outline-offset:2px}</style>
 </head>
 <body>
+
 <style>
 .option.selected-answer{border:2px solid #00f7e0;background:rgba(0,247,224,.10)}
 .option.selected-answer::after{content:" \2713 your earlier answer";font-weight:700;color:#00f7e0;font-size:.85rem;margin-left:.5rem}
@@ -575,7 +576,7 @@ window.SC2 = (function(){
       note:"Mixing MDMA with antidepressants or tramadol is the classic setup for serotonin syndrome. Mixing downers is the classic setup for breathing that stops."},
     { id:"signs", title:"Which of these do you see? Tap all that apply.", icon:"🔎", multi:true,
       options:[
-        {text:"Blue lips or nails", value:"blue_lips", icon:"💙"},
+        {text:"Blue, gray, or ashy lips, gums, or nails", value:"blue_lips", icon:"💙"},
         {text:"Gurgling or snoring sounds", value:"gurgle", icon:"💤"},
         {text:"Limp body", value:"limp", icon:"🫠"},
         {text:"Clammy or sweaty skin", value:"clammy", icon:"💦"},
@@ -668,7 +669,46 @@ window.SC2 = (function(){
     if(chips.slow_hr && key!=="tranq" && key!=="opioid"){ notes.push("You tapped a slow heartbeat. A slow or hard to find pulse is a danger sign on its own, and medetomidine in the supply can cause it. If their heart rate seems slow, call 911."); }
     if(md==="serotonergic" && (sub==="stimulants" || chips.twitch_rigid)){ notes.push("The mix you described, a stimulant plus an antidepressant, tramadol, or a similar med, is the classic setup for serotonin syndrome."); }
     if(md==="downer_mix"){ notes.push("Two or more downers together slow breathing much more than either one alone. That is why watching breathing and calling early matters so much here."); }
-    return { key:key, ranked:ranked, scores:s, notes:notes };
+    // Batch 1 hard overrides (medical M1 to M3): red flags force Call 911 now
+    // before any named result is shown, whatever the score says.
+    var redFlag = c==="unresponsive" || br==="stopped" || !!chips.seizure || !!chips.chest_pain || !!chips.vomit_uncon || !!chips.blue_lips || !!chips.slow_hr;
+    var airway = c==="unresponsive" || br==="slow" || br==="stopped";
+    var dangerSign = redFlag || br==="slow";
+    var benzoKetamine = sub==="benzos" || sub==="ketamine";
+    return { key:key, ranked:ranked, scores:s, notes:notes, redFlag:redFlag, airway:airway, dangerSign:dangerSign, benzoKetamine:benzoKetamine, seizure:!!chips.seizure };
+  }
+
+  // Applies the Batch 1 overrides to a named result for display. Returns a
+  // copy; RESULTS itself is never mutated.
+  function displayResult(key, out){
+    var base = RESULTS[key];
+    var r = { name:base.name, title:base.title, emoji:base.emoji, cls:base.cls,
+              urgency:base.urgency, urgencyText:base.urgencyText, actions:base.actions.slice() };
+    var lead = [];
+    if(out.seizure){
+      lead.push("Call 911 now. Seizure first aid: time it, protect their head, put nothing in their mouth, and roll them onto their side after. Call 911 for a seizure, even a brief one, even if the person seems fine after.");
+    }
+    if(out.airway){
+      lead.push("Call 911 now. Give naloxone if you have it \u2014 opioid involvement cannot be ruled out. If not breathing normally, give rescue breaths / start CPR as the dispatcher directs and send for an AED.");
+    }
+    if(out.redFlag && !out.seizure && !out.airway){
+      lead.push("Call 911 now.");
+    }
+    if(out.benzoKetamine){
+      lead.push("Naloxone does not reverse benzodiazepines, alcohol, GHB, or ketamine. Give it anyway if an opioid might be involved, call 911, recovery position if breathing, rescue breaths if not breathing normally. There is no safe lay reversal drug for benzos \u2014 do not seek flumazenil.");
+    }
+    if(key==="stimulant" && out.dangerSign){
+      r.urgency = "now";
+      r.urgencyText = "Call 911 now";
+      r.actions[0] = "Call 911 now.";
+    }
+    if(out.redFlag){
+      r.urgency = "now";
+      r.urgencyText = "Call 911 now";
+      r.cls = "danger";
+    }
+    r.actions = lead.concat(r.actions);
+    return r;
   }
 
   var LABELS = {
@@ -679,9 +719,9 @@ window.SC2 = (function(){
     skin:{hot_sweaty:"skin is hot and very sweaty", hot_dry:"skin is hot and dry", cold:"skin is cold, pale, or bluish", normal:"skin seems normal"},
     meds:{serotonergic:"they take antidepressants or tramadol", downer_mix:"alcohol or benzos were mixed with another downer", multi:"several substances were mixed", none:"no known mixing"}
   };
-  var CHIP_LABELS = {blue_lips:"blue lips or nails", gurgle:"gurgling or snoring sounds", limp:"limp body", clammy:"clammy or sweaty skin", overheat:"overheating", agitation:"agitation or confusion", fast_hr:"racing heartbeat", chest_pain:"chest pain", seizure:"seizure or collapse", vomit_uncon:"vomiting while unconscious", twitch_rigid:"muscle twitching or stiff legs", slow_hr:"slow heartbeat", repeat_vomit:"repeated vomiting", wounds:"unusual skin wounds"};
+  var CHIP_LABELS = {blue_lips:"blue, gray, or ashy lips, gums, or nails", gurgle:"gurgling or snoring sounds", limp:"limp body", clammy:"clammy or sweaty skin", overheat:"overheating", agitation:"agitation or confusion", fast_hr:"racing heartbeat", chest_pain:"chest pain", seizure:"seizure or collapse", vomit_uncon:"vomiting while unconscious", twitch_rigid:"muscle twitching or stiff legs", slow_hr:"slow heartbeat", repeat_vomit:"repeated vomiting", wounds:"unusual skin wounds"};
 
-  return { QUESTIONS:QUESTIONS, RESULTS:RESULTS, score:score, LABELS:LABELS, CHIP_LABELS:CHIP_LABELS };
+  return { QUESTIONS:QUESTIONS, RESULTS:RESULTS, score:score, displayResult:displayResult, LABELS:LABELS, CHIP_LABELS:CHIP_LABELS };
 })();
 </script>
 
@@ -875,16 +915,17 @@ window.SC2 = (function(){
     if(timerInt){ clearInterval(timerInt); timerInt = null; }
     var out = window.SC2.score(state.answers, state.chips);
     state.lastResult = out;
-    var primary = R[out.key];
+    var primary = window.SC2.displayResult(out.key, out);
     var html = '<div class="sc2-alert show" style="margin-bottom:1rem"><strong>This checker cannot rule anything out.</strong> It gives the closest match to what you can see, not a diagnosis. If they get worse at any point, or you feel scared, call 911.</div>';
     html += resultCard(primary, "");
     var second = out.ranked.filter(function(x){ return x.key !== out.key && x.score > 0; })[0];
     if(second && out.key !== "unclear" && second.score >= (out.scores[out.key] - 2) && R[second.key]){
-      html += resultCard(R[second.key], "Also possible, close second");
+      html += resultCard(window.SC2.displayResult(second.key, out), "Also possible, close second");
     }
     html += toolboxFor(out.key);
-    if(out.notes.length){
-      html += '<div class="sc2-toolbox"><h3 style="margin-top:0">Worth knowing for this picture</h3>' + out.notes.map(function(n){ return "<p>" + esc(n) + "</p>"; }).join("") + '</div>';
+    var shownNotes = out.seizure ? out.notes.filter(function(n){ return n.indexOf("Seizure") !== 0 && n.indexOf("You tapped a seizure") !== 0; }) : out.notes;
+    if(shownNotes.length){
+      html += '<div class="sc2-toolbox"><h3 style="margin-top:0">Worth knowing for this picture</h3>' + shownNotes.map(function(n){ return "<p>" + esc(n) + "</p>"; }).join("") + '</div>';
     }
     var rep = reportedList();
     html += '<div class="sc2-toolbox"><h3 style="margin-top:0">What you reported</h3><div class="sc2-reported">'
