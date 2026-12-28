@@ -1,6 +1,6 @@
 /* PLURderapolis offline support: keeps the crisis pages usable with zero bars.
-   Batch 4 live: cache v133. */
-const CACHE_NAME = 'plurderapolis-v133';
+   Homepage logo, Instagram strip, and bottom toolbar fix: cache v134. */
+const CACHE_NAME = 'plurderapolis-v134';
 
 // The pages someone might need at a festival with no signal.
 const PRECACHE_URLS = [
@@ -35,6 +35,7 @@ const PRECACHE_URLS = [
   '/install.html',
   '/sober.html',
   '/images/logo-small.svg',
+  '/images/logo-hero.svg',
   '/favicon.svg',
   '/images/ride-map.js'
 ];
