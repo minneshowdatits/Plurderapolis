@@ -1,6 +1,6 @@
 /* PLURderapolis offline support: keeps the crisis pages usable with zero bars.
-   Homepage logo, Instagram strip, and bottom toolbar fix: cache v134. */
-const CACHE_NAME = 'plurderapolis-v134';
+   Homepage opening speed, Maddi Room width, and panic peach toggle: cache v135. */
+const CACHE_NAME = 'plurderapolis-v135';
 
 // The pages someone might need at a festival with no signal.
 const PRECACHE_URLS = [
@@ -41,12 +41,17 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u))))
-      .then(() => self.skipWaiting())
-      .catch(() => { /* first visit on flaky connection: try again next time */ })
-  );
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      // One at a time, so opening the homepage does not compete with a
+      // burst of offline downloads. The same pages still get saved.
+      for (const u of PRECACHE_URLS) {
+        try { await cache.add(u); } catch (e) { /* try the next page */ }
+      }
+    } catch (e) { /* first visit on flaky connection: try again next time */ }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
