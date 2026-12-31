@@ -1,4 +1,4 @@
-/* Temporary New Year widget, two ticket stubs, ride resources, clear tabs, tiny confetti by tagline. Preview only, awaiting yes live. Auto expires Jan 1, 2027 noon Minneapolis. */
+/* Temporary New Year widget, trimmed title, two ticket stubs, ride resources, clear tabs, more confetti and fireworks. Preview only, awaiting yes live. Auto expires Jan 1, 2027 noon Minneapolis. */
 (function(){
 var EXPIRES_UTC=Date.UTC(2027,0,1,18,0,0);
 var MIDNIGHT_UTC=Date.UTC(2027,0,1,6,0,0);
@@ -276,7 +276,37 @@ s.textContent=[
 '@keyframes nyeBallDrop{from{top:18px}to{top:36px}}',
 '#nyeCard .nyeSkyline{height:12px;margin:.35rem -.2rem 0;opacity:.95;background:linear-gradient(#ffd166,#ffd166) 4% 100%/8px 10px no-repeat,linear-gradient(#c0c0c0,#c0c0c0) 12% 100%/6px 14px no-repeat,linear-gradient(#00f7e0,#00f7e0) 22% 100%/10px 8px no-repeat,linear-gradient(#ff69b4,#ff69b4) 34% 100%/7px 16px no-repeat,linear-gradient(#ffd166,#ffd166) 47% 100%/9px 11px no-repeat,linear-gradient(#e8e8e8,#e8e8e8) 58% 100%/6px 15px no-repeat,linear-gradient(#e040fb,#e040fb) 69% 100%/10px 9px no-repeat,linear-gradient(#ffd166,#ffd166) 80% 100%/7px 13px no-repeat,linear-gradient(#c0c0c0,#c0c0c0) 91% 100%/8px 10px no-repeat;filter:drop-shadow(0 0 5px rgba(255,209,102,.45))}',
 '#nyeCard .nyeSkylineLab{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#ffe9a8;margin-top:.12rem}',
-'@media (prefers-reduced-motion:reduce){#nyeCard .nyeBall{animation:none}}'
+'@media (prefers-reduced-motion:reduce){#nyeCard .nyeBall{animation:none}}',
+/* Trim title, bit smaller. Maddi Dec 30 late revision preview. */
+'#nyeCard .nyeIn{padding:.45rem .6rem .42rem}',
+'#nyeCard .nyeHead{gap:.42rem}',
+'#nyeCard .nyeLogo{width:27px;height:27px}',
+'#nyeCard h2{font-size:.97rem;line-height:1.12}',
+'#nyeCard .nyeEyebrow{font-size:.56rem;letter-spacing:.11em}',
+'#nyeCard .nyeYear{margin-left:.32rem;padding:.05rem .38rem}',
+'#nyeCard .nyeToggle{padding:.36rem .68rem;min-height:40px;font-size:.88rem;border-radius:14px}',
+'#nyeCard .nyeTwoStubs{margin-top:.32rem;border-radius:14px}',
+'#nyeCard .nyeStubBtn{padding:.3rem .5rem;min-height:44px}',
+'#nyeCard .nyeStubBtn b{font-size:.88rem}',
+'#nyeCard .nyeStubBtn span{font-size:.74rem;line-height:1.24;margin-top:.1rem}',
+'#nyeCard .nyeStubBtn .nyeCountMini,#nyeCard .nyeStubBtn .nyeCountMini span{font-size:.93rem}',
+'#nyeCard .nyeBallDrop{right:7px;height:42px}',
+'#nyeCard .nyeBall{width:11px;height:11px;top:24px}',
+'#nyeCard .nyeSkyline{display:none}',
+'#nyeCard .nyeSkylineLab{display:none}',
+'#nyeCard .nyeTagRow{justify-content:flex-end;margin-top:.3rem}',
+'#nyeCard .nyeSparkWrap{margin-top:0}',
+'#nyeCard #nyeSparkle{min-height:40px;padding:.4rem .65rem;font-size:.86rem}',
+'#nyeCard .nyeConfettiLocal{width:190px;height:130px}',
+'#nyeCard .nyeConfettiLocal i{width:7px;height:11px;animation-duration:1.9s}',
+'#nyeCard .nyeFireworks i{width:6px;height:6px;animation-duration:1.65s}',
+'#nyeCard.nyeNarrow .nyeIn{padding:.45rem .55rem .42rem}',
+'#nyeCard.nyeNarrow h2{font-size:.88rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn{padding:.28rem .42rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn b{font-size:.8rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn span{font-size:.68rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn .nyeCountMini,#nyeCard.nyeNarrow .nyeStubBtn .nyeCountMini span{font-size:.82rem}',
+'@media (max-width:380px){#nyeCard h2{font-size:.92rem}#nyeCard .nyeStubBtn span{font-size:.7rem}}'
 
 
 
@@ -285,13 +315,13 @@ document.head.appendChild(s);
 var card=document.createElement('section');card.id='nyeCard';card.setAttribute('aria-label','New Year night safety');
 card.innerHTML=
 '<div class="nyeIn"><div class="nyeStars" aria-hidden="true">✦ · ✦ · ✦ · ✦<br>· ✦ · ✦ · ✦ ·</div>'+
-'<div class="nyeHead"><img class="nyeLogo" src="images/logo-small.svg" alt="" onerror="this.remove()"><div class="nyeHeadTxt"><p class="nyeEyebrow">Admit one ✦ Dec 31<span class="nyeYear">2027</span></p><h2>New Year\u2019s Eve, Twin Cities</h2></div>'+
+'<div class="nyeHead"><img class="nyeLogo" src="images/logo-small.svg" alt="" onerror="this.remove()"><div class="nyeHeadTxt"><p class="nyeEyebrow">Dec 31<span class="nyeYear">2027</span></p><h2>New Year\u2019s Eve, Twin Cities</h2></div>'+
 '<button type="button" class="nyeToggle" id="nyeToggle" aria-expanded="false" aria-controls="nyeExpand">Open</button></div>'+
 '<div class="nyeTwoStubs"><span class="nyeBallDrop" aria-hidden="true"><span class="nyeBall"></span></span>'+
-'<button type="button" class="nyeStubBtn" data-go="nyeSecVenues" aria-label="Open venues and weather"><b><span class="nyeClock" aria-hidden="true">◷</span>Tonight</b><span class="nyeCountMini" role="timer" aria-label="Countdown to midnight Minneapolis time"><span id="nyeH">--</span>:<span id="nyeM">--</span>:<span id="nyeS">--</span> <small id="nyeCountLab">to midnight</small></span><span>venues · weather · parking</span></button>'+
-'<button type="button" class="nyeStubBtn" data-go="nyeSecRide" aria-label="Open ride home and safety"><b>✦ Get home safe</b><span>ride · buddy · spiking</span><span>bystander · naloxone</span></button></div>'+
-'<div class="nyeSkyline" aria-hidden="true"></div><div class="nyeSkylineLab" aria-hidden="true"><span>✦ Minneapolis</span><span>midnight ✦ 2027</span></div>'+'<div class="nyeBodyWrap" id="nyeExpand" hidden>'+
-'<div class="nyeTagRow"><p class="nyeTag"><strong>Plan the night before the night plans you.</strong> Have the night. Come home from it too.</p><span class="nyeSparkWrap"><button type="button" class="nyePillBtn" id="nyeSparkle" aria-label="Tiny confetti">Tiny confetti ✦</button></span></div>'+
+'<button type="button" class="nyeStubBtn" data-go="nyeSecVenues" aria-label="Open venues and weather"><b><span class="nyeClock" aria-hidden="true">◷</span>Tonight</b><span class="nyeCountMini" role="timer" aria-label="Countdown to midnight Minneapolis time"><span id="nyeH">--</span>:<span id="nyeM">--</span>:<span id="nyeS">--</span> <small id="nyeCountLab">to midnight</small></span></button>'+
+'<button type="button" class="nyeStubBtn" data-go="nyeSecRide" aria-label="Open ride home and safety"><b>✦ Get home safe</b><span>ride · buddy · safety</span></button></div>'+
+'<div class="nyeBodyWrap" id="nyeExpand" hidden>'+
+'<div class="nyeTagRow"><span class="nyeSparkWrap"><button type="button" class="nyePillBtn" id="nyeSparkle" aria-label="Confetti">Confetti ✦</button></span></div>'+
 '<nav class="nyeTabs" aria-label="Night plan tabs">'+
 '<button type="button" data-go="nyeSecWeather" data-crumb="Tonight">Tonight<small>weather · venues</small></button>'+
 '<button type="button" data-go="nyeSecRide" data-crumb="Ride">Ride<small>get home</small></button>'+
@@ -400,35 +430,35 @@ try{sessionStorage.setItem('nyeWidgetOpen',open?'1':'0');}catch(e){}
 var startOpen=false;
 try{startOpen=sessionStorage.getItem('nyeWidgetOpen')==='1';}catch(e){}
 setOpen(startOpen);
-/* Subtle fireworks: three small bursts, particles removed after, reduced motion off */
+/* Fireworks: five bursts on open, eight at midnight, particles removed after, reduced motion off */
 function nyeFireworks(big){
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var wrap=document.createElement('div');wrap.className='nyeFireworks';wrap.setAttribute('aria-hidden','true');
 var colors=['#00f7e0','#ff69b4','#e040fb','#ff9a7a','#ffffff','#ffd166'];
-var bursts=big?[[22,54],[50,34],[78,54],[36,96],[64,96]]:[[24,58],[52,38],[80,58]];
-var per=big?22:16;
+var bursts=big?[[14,60],[32,34],[50,66],[68,34],[86,60],[24,112],[50,126],[76,112]]:[[16,56],[34,32],[52,60],[70,32],[86,56]];
+var per=big?30:24;
 bursts.forEach(function(pos,bi){
 for(var i=0;i<per;i++){
 var p=document.createElement('i');
 var ang=(Math.PI*2*i/per)+(bi*0.35);
-var dist=(big?52:40)+Math.random()*26;
+var dist=(big?62:48)+Math.random()*34;
 p.style.left=pos[0]+'%';p.style.top=pos[1]+'px';
 p.style.background=colors[(i+bi)%colors.length];
 p.style.boxShadow='0 0 6px '+colors[(i+bi)%colors.length];
 p.style.setProperty('--dx',(Math.cos(ang)*dist).toFixed(1)+'px');
 p.style.setProperty('--dy',(Math.sin(ang)*dist+14).toFixed(1)+'px');
-p.style.animationDelay=(bi*0.14)+'s';
+p.style.animationDelay=(bi*0.11)+'s';
 wrap.appendChild(p);
 }});
 card.querySelector('.nyeIn').appendChild(wrap);
-setTimeout(function(){wrap.remove();},2100);
+setTimeout(function(){wrap.remove();},2600);
 }
-toggle.addEventListener('click',function(){var opening=expand.hidden;setOpen(opening);if(opening)nyeFireworks(false);});
+toggle.addEventListener('click',function(){var opening=expand.hidden;setOpen(opening);if(opening){nyeFireworks(false);nyeConfetti(false);}});
 
 /* Quick actions and in widget section nav */
 var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function goSection(id){
-if(expand.hidden)setOpen(true);
+var wasHidden=expand.hidden;if(wasHidden){setOpen(true);nyeFireworks(false);nyeConfetti(false);}
 var target=card.querySelector('#'+id);if(!target)return;
 if(target.tagName==='DETAILS')target.open=true;
 card.querySelectorAll('.nyeTabs button').forEach(function(b){
@@ -446,7 +476,7 @@ function pad(n){return (n<10?'0':'')+n;}
 function tick(){
 var diff=MIDNIGHT_UTC-Date.now();
 if(diff<=0){lab.textContent='Happy New Year, Minneapolis';hEl.textContent='00';mEl.textContent='00';sEl.textContent='00';
-if(!tick.nyeMidnightFired){tick.nyeMidnightFired=true;if(Date.now()-MIDNIGHT_UTC<120000)nyeFireworks(true);}return;}
+if(!tick.nyeMidnightFired){tick.nyeMidnightFired=true;if(Date.now()-MIDNIGHT_UTC<120000){if(expand.hidden)setOpen(true);nyeFireworks(true);nyeConfetti(true);setTimeout(function(){nyeFireworks(true);nyeConfetti(true);},900);}}return;}
 var sec=Math.floor(diff/1000);
 hEl.textContent=pad(Math.floor(sec/3600));mEl.textContent=pad(Math.floor(sec%3600/60));sEl.textContent=pad(sec%60);
 }
@@ -480,21 +510,24 @@ buddyTick();buddyTimer=setInterval(buddyTick,1000);
 card.querySelector('#nyeBuddyStop').addEventListener('click',function(){
 if(buddyTimer)clearInterval(buddyTimer);buddyTimer=null;buddyOut.textContent='No timer running';
 });
-/* Tiny confetti by tagline only, reduced motion safe */
-card.querySelector('#nyeSparkle').addEventListener('click',function(){
+/* Confetti: button, open, and midnight. Reduced motion safe, particles removed after. */
+function nyeConfetti(big){
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var host=card.querySelector('.nyeSparkWrap');if(!host)return;
 var wrap=document.createElement('span');wrap.className='nyeConfettiLocal';wrap.setAttribute('aria-hidden','true');
-var colors=['#00f7e0','#ff69b4','#e040fb','#ff9a7a','#ffffff'];
-for(var i=0;i<18;i++){var p=document.createElement('i');
+var colors=['#00f7e0','#ff69b4','#e040fb','#ff9a7a','#ffffff','#ffd166'];
+var count=big?72:44;
+for(var i=0;i<count;i++){var p=document.createElement('i');
 p.style.background=colors[i%colors.length];
-p.style.setProperty('--lx',(-70+Math.random()*90).toFixed(0)+'px');
-p.style.setProperty('--ly',(28+Math.random()*55).toFixed(0)+'px');
-p.style.animationDelay=(Math.random()*0.25)+'s';
+p.style.right=(4+Math.random()*70).toFixed(0)+'px';
+p.style.setProperty('--lx',(-150+Math.random()*190).toFixed(0)+'px');
+p.style.setProperty('--ly',(36+Math.random()*92).toFixed(0)+'px');
+p.style.animationDelay=(Math.random()*0.4)+'s';
 wrap.appendChild(p);}
 host.appendChild(wrap);
-setTimeout(function(){wrap.remove();},1800);
-});
+setTimeout(function(){wrap.remove();},2400);
+}
+card.querySelector('#nyeSparkle').addEventListener('click',function(){nyeConfetti(false);nyeFireworks(false);});
 /* Expiry */
 var ms=EXPIRES_UTC-Date.now();
 if(ms>0&&ms<2147483647)setTimeout(function(){clearInterval(tickTimer);if(buddyTimer)clearInterval(buddyTimer);card.remove();s.remove();},ms);

@@ -1,6 +1,6 @@
 /* PLURderapolis offline support: keeps the crisis pages usable with zero bars.
-   Homepage opening speed, Maddi Room width, and panic peach toggle: cache v137. */
-const CACHE_NAME = 'plurderapolis-v137';
+   Homepage opening speed, Maddi Room width, and panic peach toggle: cache v138. */
+const CACHE_NAME = 'plurderapolis-v138';
 
 // The pages someone might need at a festival with no signal.
 const PRECACHE_URLS = [
