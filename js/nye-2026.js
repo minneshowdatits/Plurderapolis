@@ -1,4 +1,4 @@
-/* Temporary New Year widget, rounded ticket stub SIMshows version with subtle fireworks, modest bigger size, lower on index below hero. Live approved Dec 30, 2026, a bit smaller below hero. Auto expires Jan 1, 2027 noon Minneapolis. */
+/* Temporary New Year widget, two ticket stubs, ride resources, clear tabs, tiny confetti by tagline. Preview only, awaiting yes live. Auto expires Jan 1, 2027 noon Minneapolis. */
 (function(){
 var EXPIRES_UTC=Date.UTC(2027,0,1,18,0,0);
 var MIDNIGHT_UTC=Date.UTC(2027,0,1,6,0,0);
@@ -49,12 +49,11 @@ s.textContent=[
 '#nyeCard .nyeLinks a.nyeAlt{background:transparent;color:#00f7e0;border:1.5px solid #00f7e0}',
 '#nyeCard .nyeCheck{display:flex;gap:.6rem;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:14px;padding:.6rem .7rem;margin:.45rem 0;cursor:pointer;line-height:1.4}',
 '#nyeCard .nyeCheck input{width:1.25rem;height:1.25rem;accent-color:#ff69b4;flex:0 0 auto;margin-top:.1rem}',
-'#nyeCard .nyeHearts{font-size:1.05rem;letter-spacing:.15rem;color:#ff69b4;margin:.4rem 0}',
 '#nyeCard .nyeSteps{display:grid;gap:.45rem;margin:.4rem 0}',
 '#nyeCard .nyeStep{display:flex;gap:.65rem;background:rgba(255,255,255,.07);border-radius:14px;padding:.8rem;line-height:1.5;font-size:1.05rem}',
 '#nyeCard .nyeStep i{font-style:normal;flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:50%;background:#00f7e0;color:#160a16;font-weight:900;display:grid;place-items:center}',
 '#nyeCard .nyeTimer{font-size:1.5rem;font-weight:900;color:#ffb3d9;font-variant-numeric:tabular-nums;margin:.3rem 0}',
-'#nyeCard .nyeQuick{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.9rem 0 .2rem}','#nyeCard .nyeQuick button{border:1.5px solid rgba(0,247,224,.7);background:rgba(0,247,224,.12);color:#fff;border-radius:18px;padding:.8rem .6rem;font-weight:900;font-size:1.05rem;cursor:pointer;min-height:64px;line-height:1.25}','#nyeCard .nyeQuick button span{display:block;font-size:.82rem;font-weight:700;color:#b8fff6;margin-top:.2rem}','#nyeCard .nyeQuick button.nyeHelp{border-color:#ff69b4;background:rgba(255,105,180,.2)}','#nyeCard .nyeQuick button.nyeHelp span{color:#ffd3e8}','#nyeCard .nyeNav{position:sticky;top:76px;z-index:5;display:flex;gap:.45rem;overflow-x:auto;padding:.55rem .1rem;margin:.7rem -.2rem .2rem;background:#160a16;border:1px solid rgba(255,105,180,.55);border-radius:999px;scrollbar-width:none}','#nyeCard .nyeNav::-webkit-scrollbar{display:none}','#nyeCard .nyeNav button{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:.6rem .9rem;font-weight:900;font-size:.95rem;cursor:pointer;min-height:48px}','#nyeCard .nyeNav button[aria-current="true"]{background:#00f7e0;color:#160a16;border-color:#00f7e0}','#nyeCard .nyeProg{margin:.8rem 0 .2rem;background:rgba(255,255,255,.08);border-radius:16px;padding:.75rem .85rem}','#nyeCard .nyeProgLab{display:flex;justify-content:space-between;font-weight:900;font-size:1rem;margin-bottom:.45rem}','#nyeCard .nyeProgBar{height:14px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}','#nyeCard .nyeProgFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00f7e0,#ff69b4);transition:width .35s ease}','#nyeCard .nyeSub{display:block;font-size:.88rem;font-weight:700;color:#e8d8f0;margin-top:.15rem}','#nyeCard .nyeTime{display:inline-block;background:#ff69b4;color:#160a16;font-weight:900;border-radius:999px;padding:.15rem .6rem;font-size:.9rem;margin:.25rem 0}','#nyeCard .nyeRaverGrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.6rem 0}',
+'#nyeCard .nyeQuick{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.9rem 0 .2rem}','#nyeCard .nyeQuick button{border:1.5px solid rgba(0,247,224,.7);background:rgba(0,247,224,.12);color:#fff;border-radius:18px;padding:.8rem .6rem;font-weight:900;font-size:1.05rem;cursor:pointer;min-height:58px;line-height:1.25}','#nyeCard .nyeQuick button span{display:block;font-size:.82rem;font-weight:700;color:#b8fff6;margin-top:.2rem}','#nyeCard .nyeQuick button.nyeHelp{border-color:#ff69b4;background:rgba(255,105,180,.2)}','#nyeCard .nyeQuick button.nyeHelp span{color:#ffd3e8}','#nyeCard .nyeNav{position:sticky;top:76px;z-index:5;display:flex;gap:.45rem;overflow-x:auto;padding:.55rem .1rem;margin:.7rem -.2rem .2rem;background:#160a16;border:1px solid rgba(255,105,180,.55);border-radius:999px;scrollbar-width:none}','#nyeCard .nyeNav::-webkit-scrollbar{display:none}','#nyeCard .nyeNav button{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:.6rem .9rem;font-weight:900;font-size:.95rem;cursor:pointer;min-height:48px}','#nyeCard .nyeNav button[aria-current="true"]{background:#00f7e0;color:#160a16;border-color:#00f7e0}','#nyeCard .nyeProg{margin:.8rem 0 .2rem;background:rgba(255,255,255,.08);border-radius:16px;padding:.75rem .85rem}','#nyeCard .nyeProgLab{display:flex;justify-content:space-between;font-weight:900;font-size:1rem;margin-bottom:.45rem}','#nyeCard .nyeProgBar{height:14px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}','#nyeCard .nyeProgFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00f7e0,#ff69b4);transition:width .35s ease}','#nyeCard .nyeSub{display:block;font-size:.88rem;font-weight:700;color:#e8d8f0;margin-top:.15rem}','#nyeCard .nyeTime{display:inline-block;background:#ff69b4;color:#160a16;font-weight:900;border-radius:999px;padding:.15rem .6rem;font-size:.9rem;margin:.25rem 0}','#nyeCard .nyeRaverGrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.6rem 0}',
 '#nyeCard .nyeRaver{background:rgba(255,255,255,.08);border:1px solid rgba(0,247,224,.42);border-radius:16px;padding:.75rem;font-size:.98rem;line-height:1.38}',
 '#nyeCard .nyeRaver b{display:block;color:#b8fff6;font-size:1.02rem;margin-bottom:.2rem}',
 '#nyeCard .nyeRaver.hot{border-color:rgba(255,105,180,.75);background:rgba(255,105,180,.12)}',
@@ -116,7 +115,6 @@ s.textContent=[
 '#nyeCard .nyeLinks{gap:.4rem;margin-top:.5rem}',
 '#nyeCard .nyeLinks a{flex:1 1 110px;padding:.48rem .4rem;font-size:.9rem}',
 '#nyeCard .nyeCheck{gap:.5rem;border-radius:12px;padding:.45rem .55rem;margin:.32rem 0;line-height:1.35;font-size:.95rem}',
-'#nyeCard .nyeHearts{font-size:.95rem;margin:.25rem 0}',
 '#nyeCard .nyeSteps{gap:.35rem;margin:.3rem 0}',
 '#nyeCard .nyeStep{gap:.55rem;border-radius:12px;padding:.55rem;line-height:1.42;font-size:.95rem}',
 '#nyeCard .nyeStep i{width:1.45rem;height:1.45rem;font-size:.9rem}',
@@ -200,36 +198,106 @@ s.textContent=[
 '#nyeCard.nyeNarrow .nyeToggle{padding:.48rem .7rem;min-height:48px}',
 '#nyeCard.nyeNarrow .nyePerf{margin:.45rem -.8rem .42rem}',
 '#nyeCard.nyeNarrow .nyeCountMini{font-size:1.1rem}',
-'@media (max-width:380px){#nyeCard h2{font-size:1.02rem}#nyeCard .nyeLogo{width:33px;height:33px}}'
+'@media (max-width:380px){#nyeCard h2{font-size:1.02rem}#nyeCard .nyeLogo{width:33px;height:33px}}',
+
+/* Two stubs, less hearts, shorter. Maddi Dec 30 revision preview. */
+'#nyeCard .nyeIn{padding:.55rem .7rem .5rem}',
+'#nyeCard .nyeHead{gap:.5rem}',
+'#nyeCard .nyeLogo{width:32px;height:32px}',
+'#nyeCard h2{font-size:1.02rem}',
+'#nyeCard .nyeEyebrow{font-size:.58rem}',
+'#nyeCard .nyeToggle{padding:.45rem .8rem;min-height:44px;font-size:.92rem;border-radius:16px;width:auto}',
+'#nyeCard .nyePerf{display:none}',
+'#nyeCard .nyeTwoStubs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:.4rem;position:relative;border:1.5px dashed rgba(255,255,255,.4);border-radius:16px;overflow:hidden}',
+'#nyeCard .nyeStubBtn{appearance:none;border:0;background:rgba(255,255,255,.06);color:#fff;text-align:left;padding:.38rem .55rem;cursor:pointer;font-family:inherit;min-height:52px;position:relative}',
+'#nyeCard .nyeStubBtn:first-child{border-right:2px dashed rgba(255,255,255,.45)}',
+'#nyeCard .nyeStubBtn::before,#nyeCard .nyeStubBtn::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#160a16;top:-8px}',
+'#nyeCard .nyeStubBtn:first-child::before{right:-9px}#nyeCard .nyeStubBtn:first-child::after{right:-9px;top:auto;bottom:-8px}',
+'#nyeCard .nyeStubBtn b{display:block;font-size:.92rem;line-height:1.2;color:#ffb3d9}',
+'#nyeCard .nyeStubBtn span{display:block;font-size:.78rem;line-height:1.3;color:#f3e8ff;margin-top:.15rem}',
+'#nyeCard .nyeStubBtn .nyeCountMini{display:block;white-space:nowrap;font-size:.98rem;color:#00f7e0;font-weight:900;margin-top:.15rem}',
+'#nyeCard .nyeStubBtn .nyeCountMini span{display:inline;font-size:.98rem;color:#00f7e0;margin:0}',
+'#nyeCard .nyeStubBtn .nyeCountMini small{display:inline;font-size:.68rem;color:#b8fff6;text-transform:uppercase;letter-spacing:.06em}',
+'#nyeCard .nyeStubBtn:focus-visible{outline:3px solid #00f7e0;outline-offset:-3px}',
+'#nyeCard .nyeTag{font-size:.92rem;margin:.5rem 0 .1rem;line-height:1.35}',
+'#nyeCard .nyeQuick{display:none}',
+'#nyeCard .nyeProg{display:none}',
+'#nyeCard .nyeNav{margin:.45rem -.1rem .1rem;padding:.3rem}',
+'#nyeCard .nyeNav button{min-height:36px;padding:.35rem .6rem;font-size:.82rem}',
+'#nyeCard .nyeChips{margin:.45rem 0 .2rem;gap:.35rem}',
+'#nyeCard .nyeChip{padding:.35rem .25rem}',
+'#nyeCard details{margin:.32rem 0}',
+'#nyeCard summary{padding:.52rem .7rem;min-height:44px;font-size:.96rem}',
+'#nyeCard .nyeBody{padding:0 .6rem .55rem}',
+'#nyeCard p,#nyeCard ul{font-size:.92rem;line-height:1.4}',
+'#nyeCard .nyeVenue{padding:.5rem .6rem;margin:.4rem 0;font-size:.9rem;line-height:1.38}',
+'#nyeCard .nyeRaver{padding:.45rem;font-size:.84rem;line-height:1.3}',
+'#nyeCard .nyeRaverGrid{gap:.35rem;margin:.4rem 0}',
+'#nyeCard .nyeCheck{padding:.4rem .5rem;margin:.28rem 0;font-size:.92rem}',
+'#nyeCard .nyeStep{padding:.45rem;font-size:.92rem;line-height:1.38}',
+'#nyeCard.nyeNarrow .nyeIn{padding:.55rem .65rem .5rem}',
+'#nyeCard.nyeNarrow h2{font-size:.92rem;white-space:nowrap}',
+'#nyeCard.nyeNarrow .nyeStubBtn{padding:.35rem .45rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn b{font-size:.84rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn span{font-size:.7rem}',
+'#nyeCard.nyeNarrow .nyeStubBtn .nyeCountMini,#nyeCard.nyeNarrow .nyeStubBtn .nyeCountMini span{font-size:.86rem}',
+'@media (max-width:380px){#nyeCard .nyeStubBtn span{font-size:.74rem}#nyeCard h2{font-size:.96rem}}',
+'#nyeCard .nyeTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.45rem 0 .3rem;position:sticky;top:76px;z-index:5;background:#160a16;padding:.35rem;border:1px solid rgba(255,105,180,.55);border-radius:18px}',
+'#nyeCard .nyeTabs button{border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:14px;padding:.55rem .2rem;font-weight:900;font-size:.92rem;cursor:pointer;min-height:52px;line-height:1.15}',
+'#nyeCard .nyeTabs button small{display:block;font-size:.68rem;font-weight:700;color:#b8fff6;margin-top:.12rem}',
+'#nyeCard .nyeTabs button[aria-current="true"]{background:#00f7e0;color:#160a16;border-color:#00f7e0}',
+'#nyeCard .nyeTabs button[aria-current="true"] small{color:#160a16}',
+'#nyeCard .nyeCrumb{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.84rem;color:#e8d8f0;margin:.25rem 0 .1rem}',
+'#nyeCard .nyeCrumb b{color:#ffb3d9}',
+'#nyeCard .nyeBackTop{border:1.5px solid #00f7e0;background:transparent;color:#b8fff6;border-radius:999px;padding:.45rem .75rem;font-weight:800;min-height:44px;cursor:pointer;font-size:.88rem}',
+'#nyeCard .nyeTagRow{display:flex;gap:.5rem;align-items:flex-start;justify-content:space-between}',
+'#nyeCard .nyeTagRow .nyeTag{flex:1 1 auto}',
+'#nyeCard .nyeSparkWrap{position:relative;flex:0 0 auto;margin-top:.45rem}',
+'#nyeCard #nyeSparkle{margin:0;min-height:48px;padding:.5rem .75rem}',
+'#nyeCard .nyeConfettiLocal{position:absolute;right:0;top:0;width:120px;height:90px;pointer-events:none;overflow:visible;z-index:7}',
+'#nyeCard .nyeConfettiLocal i{position:absolute;right:18px;top:10px;width:6px;height:9px;border-radius:2px;opacity:0;animation:nyeLocalFall 1.4s ease-out forwards}',
+'@keyframes nyeLocalFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--lx),var(--ly)) rotate(320deg);opacity:0}}',
+'#nyeCard .nyeRideGrid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.5rem 0}',
+'#nyeCard .nyeRideCard{background:rgba(255,255,255,.08);border:1px solid rgba(0,247,224,.42);border-radius:14px;padding:.55rem;font-size:.88rem;line-height:1.36}',
+'#nyeCard .nyeRideCard b{display:block;color:#b8fff6;font-size:.94rem;margin-bottom:.15rem}',
+'#nyeCard .nyeRideCard a{color:#00f7e0;font-weight:800}',
+'#nyeCard .nyeRideCard.hot{border-color:rgba(255,105,180,.75);background:rgba(255,105,180,.12)}',
+'@media (prefers-reduced-motion:reduce){#nyeCard .nyeConfettiLocal{display:none}}',
+'@media (max-width:380px){#nyeCard .nyeTabs button{font-size:.84rem}#nyeCard .nyeRideGrid{grid-template-columns:1fr}}',
+/* New Yearsy gold silver midnight layer */
+'#nyeCard .nyeEyebrow{color:#ffd166}',
+'#nyeCard .nyeYear{display:inline-block;margin-left:.4rem;padding:.08rem .45rem;border-radius:999px;background:linear-gradient(90deg,#ffd166,#f5f5f5,#c0c0c0);color:#160a16;font-weight:900;letter-spacing:.08em}',
+'#nyeCard h2{background:linear-gradient(90deg,#ffffff,#ffe9a8 45%,#e8e8e8);-webkit-background-clip:text;background-clip:text;color:transparent}',
+'#nyeCard .nyeStubBtn b{display:flex;align-items:center;gap:.3rem}',
+'#nyeCard .nyeClock{display:inline-grid;flex:0 0 auto;place-items:center;width:1.12rem;height:1.12rem;border-radius:50%;border:2px solid #ffd166;background:radial-gradient(circle at center,#fff8dc 0 12%,#2a1844 13%);color:#ffd166;font-size:.78rem;vertical-align:-.28rem;margin-right:.3rem;box-shadow:0 0 10px rgba(255,209,102,.55)}',
+'#nyeCard .nyeBallDrop{position:absolute;right:10px;top:2px;width:14px;height:52px;pointer-events:none;z-index:3}',
+'#nyeCard .nyeBallDrop::before{content:"";position:absolute;left:50%;top:0;width:2px;height:34px;background:repeating-linear-gradient(#c0c0c0 0 3px,transparent 3px 6px);transform:translateX(-50%)}',
+'#nyeCard .nyeBall{position:absolute;left:50%;top:30px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#ffffff,#ffd166 38%,#ff69b4 72%,#e040fb);box-shadow:0 0 12px rgba(255,209,102,.9),0 0 20px rgba(255,105,180,.55);animation:nyeBallDrop 5s ease-in-out infinite alternate}',
+'@keyframes nyeBallDrop{from{top:18px}to{top:36px}}',
+'#nyeCard .nyeSkyline{height:12px;margin:.35rem -.2rem 0;opacity:.95;background:linear-gradient(#ffd166,#ffd166) 4% 100%/8px 10px no-repeat,linear-gradient(#c0c0c0,#c0c0c0) 12% 100%/6px 14px no-repeat,linear-gradient(#00f7e0,#00f7e0) 22% 100%/10px 8px no-repeat,linear-gradient(#ff69b4,#ff69b4) 34% 100%/7px 16px no-repeat,linear-gradient(#ffd166,#ffd166) 47% 100%/9px 11px no-repeat,linear-gradient(#e8e8e8,#e8e8e8) 58% 100%/6px 15px no-repeat,linear-gradient(#e040fb,#e040fb) 69% 100%/10px 9px no-repeat,linear-gradient(#ffd166,#ffd166) 80% 100%/7px 13px no-repeat,linear-gradient(#c0c0c0,#c0c0c0) 91% 100%/8px 10px no-repeat;filter:drop-shadow(0 0 5px rgba(255,209,102,.45))}',
+'#nyeCard .nyeSkylineLab{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#ffe9a8;margin-top:.12rem}',
+'@media (prefers-reduced-motion:reduce){#nyeCard .nyeBall{animation:none}}'
+
+
+
 ].join('');
 document.head.appendChild(s);
 var card=document.createElement('section');card.id='nyeCard';card.setAttribute('aria-label','New Year night safety');
 card.innerHTML=
-'<div class="nyeIn"><div class="nyeStars" aria-hidden="true">✦ ♡ ✦ ♡ ✦ ♡ ✦<br>♡ ✦ ♡ ✦ ♡ ✦ ♡</div>'+
-'<div class="nyeHead"><img class="nyeLogo" src="images/logo-small.svg" alt="" onerror="this.remove()"><div class="nyeHeadTxt"><p class="nyeEyebrow">Admit one ✦ Dec 31</p><h2>New Year\u2019s Eve, Twin Cities</h2></div>'+
-'<button type="button" class="nyeToggle" id="nyeToggle" aria-expanded="false" aria-controls="nyeExpand">Open ♡</button></div>'+
-'<div class="nyePerf" aria-hidden="true"></div>'+
-'<div class="nyeStub"><div class="nyeCountMini" role="timer" aria-label="Countdown to midnight Minneapolis time"><span id="nyeH">--</span>:<span id="nyeM">--</span>:<span id="nyeS">--</span><small id="nyeCountLab">to midnight</small></div>'+
-'<p class="nyeStubTxt" style="margin:0">✦ <b>venues, weather, ride, safety</b> inside</p></div>'+
-'<div class="nyeBodyWrap" id="nyeExpand" hidden>'+
-'<p class="nyeTag"><strong>Plan the night before the night plans you.</strong> Have the night. Come home from it too. 🫀</p>'+
-'<div class="nyeQuick" aria-label="Quick actions">'+
-'<button type="button" data-go="nyeSecVenues">✦ Venues<span>who is playing where</span></button>'+
-'<button type="button" data-go="nyeSecBuddy">♡ Buddy check<span>start a timer</span></button>'+
-'<button type="button" data-go="nyeSecRide">✦ Ride home<span>five tap checklist</span></button>'+
-'<button type="button" class="nyeHelp" data-go="nyeSecHelp">♡ Help fast<span>spiking and bystander steps</span></button></div>'+
-'<nav class="nyeNav" aria-label="Night plan sections">'+
-'<button type="button" data-go="nyeSecWeather">Weather</button>'+
-'<button type="button" data-go="nyeSecVenues">Venues</button>'+
-'<button type="button" data-go="nyeSecBuddy">Buddy</button>'+
-'<button type="button" data-go="nyeSecRide">Ride</button>'+
-'<button type="button" data-go="nyeSecRaver">Raver guide</button>'+
-'<button type="button" data-go="nyeSecHelp">Safety</button>'+
-'<button type="button" data-go="nyeSecBystander">Bystander</button></nav>'+
-'<div class="nyeProg"><div class="nyeProgLab"><span>♡ Night plan progress</span><span id="nyeProgPct">0%</span></div>'+
-'<div class="nyeProgBar" role="progressbar" aria-label="Ride home checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="nyeProgBar"><div class="nyeProgFill" id="nyeProgFill"></div></div>'+
-'<p class="nyeFine">Fills as you tap the ride home checklist. Saved on this device only.</p></div>'+
-
+'<div class="nyeIn"><div class="nyeStars" aria-hidden="true">✦ · ✦ · ✦ · ✦<br>· ✦ · ✦ · ✦ ·</div>'+
+'<div class="nyeHead"><img class="nyeLogo" src="images/logo-small.svg" alt="" onerror="this.remove()"><div class="nyeHeadTxt"><p class="nyeEyebrow">Admit one ✦ Dec 31<span class="nyeYear">2027</span></p><h2>New Year\u2019s Eve, Twin Cities</h2></div>'+
+'<button type="button" class="nyeToggle" id="nyeToggle" aria-expanded="false" aria-controls="nyeExpand">Open</button></div>'+
+'<div class="nyeTwoStubs"><span class="nyeBallDrop" aria-hidden="true"><span class="nyeBall"></span></span>'+
+'<button type="button" class="nyeStubBtn" data-go="nyeSecVenues" aria-label="Open venues and weather"><b><span class="nyeClock" aria-hidden="true">◷</span>Tonight</b><span class="nyeCountMini" role="timer" aria-label="Countdown to midnight Minneapolis time"><span id="nyeH">--</span>:<span id="nyeM">--</span>:<span id="nyeS">--</span> <small id="nyeCountLab">to midnight</small></span><span>venues · weather · parking</span></button>'+
+'<button type="button" class="nyeStubBtn" data-go="nyeSecRide" aria-label="Open ride home and safety"><b>✦ Get home safe</b><span>ride · buddy · spiking</span><span>bystander · naloxone</span></button></div>'+
+'<div class="nyeSkyline" aria-hidden="true"></div><div class="nyeSkylineLab" aria-hidden="true"><span>✦ Minneapolis</span><span>midnight ✦ 2027</span></div>'+'<div class="nyeBodyWrap" id="nyeExpand" hidden>'+
+'<div class="nyeTagRow"><p class="nyeTag"><strong>Plan the night before the night plans you.</strong> Have the night. Come home from it too.</p><span class="nyeSparkWrap"><button type="button" class="nyePillBtn" id="nyeSparkle" aria-label="Tiny confetti">Tiny confetti ✦</button></span></div>'+
+'<nav class="nyeTabs" aria-label="Night plan tabs">'+
+'<button type="button" data-go="nyeSecWeather" data-crumb="Tonight">Tonight<small>weather · venues</small></button>'+
+'<button type="button" data-go="nyeSecRide" data-crumb="Ride">Ride<small>get home</small></button>'+
+'<button type="button" data-go="nyeSecHelp" data-crumb="Safety">Safety<small>spiking · help</small></button>'+
+'<button type="button" data-go="nyeSecRaver" data-crumb="Raver">Raver<small>guide essentials</small></button></nav>'+
+'<p class="nyeCrumb"><span>Night plan › <b id="nyeCrumbNow">Tonight</b></span><button type="button" class="nyeBackTop" id="nyeBackTop">Back to top ↑</button></p>'+
 '<div class="nyeChips" id="nyeSecWeather" aria-label="Weather">'+
 '<div class="nyeChip"><b>38°</b><span>Thu high<br>freezing fog early, partly sunny</span></div>'+
 '<div class="nyeChip"><b>28°</b><span>Thu night low<br>mostly cloudy</span></div>'+
@@ -250,43 +318,40 @@ card.innerHTML=
 '<div class="nyeVenue" data-vibe="bass simshows"><b>The Depths: Last Light • SIMshows afters</b><br><span class="nyeTime">1 AM to 6 AM early Jan 1 • 21 plus</span> Warehouse, location sent by email and socials night of show<br>After Gryffin at Armory. Lineup Interloop, Smileys, Leadfoot, Bern Higher, Recoop, Caiked Up, Shawn Who, Outdeep, Arkngel, Archives.<br><span class="nyePark">Parking available per SIMshows. Coat, bag, reentry rules not listed on official page checked Dec 30, check ticket email before heading out. Plan sober ride both ways, do not drive tired.</span></div>'+
 '<p class="nyeFine">City operated Minneapolis metered spaces are free Friday Jan 1. That holiday rule does not automatically make Thursday Dec 31 night free. Read posted hours and restrictions at the space, watch for possible event rates, and note Park Board, University of Minnesota, and private meters may differ. Screenshot your ramp level and street.</p>'+
 '</div></details>'+
-'<details id="nyeSecBuddy"><summary><span>♡ Buddy check timer<span class="nyeSub">30 or 60 minutes, page only</span></span></summary><div class="nyeBody">'+
-'<p>Pick a check in rhythm with your buddy before doors. Timer stays on this page only, nothing is sent anywhere.</p>'+
-'<button type="button" class="nyePillBtn nyeBuddyBtn" data-min="30">30 minutes</button>'+
-'<button type="button" class="nyePillBtn nyeBuddyBtn" data-min="60">60 minutes</button>'+
-'<button type="button" class="nyePillBtn" id="nyeBuddyStop">Stop</button>'+
-'<p class="nyeTimer" id="nyeBuddyOut" aria-live="polite">No timer running</p>'+
-'<p class="nyeFine">When it ends: find your buddy, water, bathroom, phone battery, ride plan still good? Then start it again.</p>'+
-'</div></details>'+
-'<details id="nyeSecRide"><summary><span>✦ Ride home plan<span class="nyeSub">Five taps, hearts fill in</span></span></summary><div class="nyeBody">'+
-'<p>Tap each one done. Saved on this device only.</p><p class="nyeHearts" id="nyeHearts" aria-live="polite">♡ ♡ ♡ ♡ ♡</p>'+
-'<label class="nyeCheck"><input type="checkbox" class="nyeRide" value="driver"><span>Sober driver named, or rideshare and transit plan picked</span></label>'+
-'<label class="nyeCheck"><input type="checkbox" class="nyeRide" value="pickup"><span>Pickup spot picked away from venue doors, address saved</span></label>'+
-'<label class="nyeCheck"><input type="checkbox" class="nyeRide" value="phone"><span>Phone charged, buddy number saved, meeting spot if phones die</span></label>'+
-'<label class="nyeCheck"><input type="checkbox" class="nyeRide" value="lasttrip"><span>Exact last transit trip checked, if transit is the plan</span></label>'+
-'<label class="nyeCheck"><input type="checkbox" class="nyeRide" value="car"><span>Car plan honest: leave it and get it sober next day if needed</span></label>'+
-'<p class="nyeFine">Metro Transit runs regular weekday service Thursday Dec 31 and holiday schedules Friday Jan 1. The holiday notice checked Dec 30 contains no free ride offer, so plan to pay unless Metro Transit announces otherwise. Check plate and driver before getting in a rideshare.</p>'+
+'<details id="nyeSecRide"><summary><span>✦ Ride home plan and resources<span class="nyeSub">Transit, rideshare, taxi, backup</span></span></summary><div class="nyeBody">'+
+'<div class="nyeRideGrid">'+
+'<div class="nyeRideCard"><b>✦ Metro Transit</b>Regular weekday service Thu Dec 31. Holiday schedules Fri Jan 1. Holiday notice checked Dec 30 has no free ride offer, plan to pay unless Metro Transit announces otherwise. Check your exact last trip before doors. <a href="https://www.metrotransit.org/contact-us">Metro Transit contact and trip help</a></div>'+
+'<div class="nyeRideCard"><b>✦ Transit numbers</b>Info <a href="tel:+16123733333">612-373-3333</a>, Transit Information Center open Dec 31, 6:30 AM to 8 PM, closed Jan 1. Text trip questions <a href="sms:+16124441161">612-444-1161</a>. Text for Safety on transit <a href="sms:+16129000411">612-900-0411</a>, anytime, include location and route or vehicle number. Emergency still 911.</div>'+
+'<div class="nyeRideCard"><b>✦ Rideshare pickup</b>Wait inside or in a lit public spot. Match plate, car, driver photo. Ask driver to say your name. Use PIN if offered. Share trip with a trusted person. Sit in back when you can, buckle up. Wrong car or wrong feeling: do not get in, cancel, reorder.</div>'+
+'<div class="nyeRideCard"><b>✦ Sober driver and backup</b>Name the sober driver before anyone starts, no renegotiating later. Backup: second app, taxi, or a friend who agreed ahead to be the emergency call. Very intoxicated friend: ride with them or hand them to a trusted sober person staying with them, never a stranger car alone.</div>'+
+'<div class="nyeRideCard"><b>✦ Taxi option</b>Use a licensed cab or ask venue staff to call one. Confirm meter or fare before setting off. Compare taxi with both rideshare apps at surge time, scheduled rides booked earlier can beat bar close rush. Save a taxi number in your phone before doors.</div>'+
+'<div class="nyeRideCard"><b>✦ Leave the car</b>If driving home is not clearly safe, leave it. Screenshot ramp level, street, and ticket. City operated Minneapolis meters free Jan 1, Dec 31 night not automatically free, read signs. Retrieve only sober and rested.</div>'+
+'<div class="nyeRideCard"><b>✦ Buddy, meet spot, battery</b>Charge phone, cable and brick, screenshot ticket, pickup address, home cross street. Pick midnight reunion spot and dead phone meeting spot. Agree check in text when home.</div>'+
+'<div class="nyeRideCard hot"><b>✦ Emergency</b><a href="tel:911">Call 911</a> for danger or medical trouble. Minnesota Text to 911 statewide if you cannot speak safely: text location and emergency in plain words, call if you can, text if you cannot. In app emergency help can share location.</div>'+
+'</div>'+
+'<div class="nyeLinks"><a href="ride-safety.html">Full ride safety guide</a><a class="nyeAlt" href="venues-guide.html">Venue guide</a><a class="nyeAlt" href="emergency.html">Emergency page</a></div>'+
+'<p class="nyeFine">Walking the last stretch: lit streets, location shared with your person, stay on the phone if a stretch feels empty or wrong. Surge wait only somewhere safe and warm.</p>'+
 '</div></details>'+
 
 '<details id="nyeSecRaver"><summary><span>✦ Raver guide essentials<span class="nyeSub">Pace, protect, look out</span></span></summary><div class="nyeBody">'+
 '<p><strong>From the Raver Survival Guide, shrunk for tonight.</strong> Tap a full page when you want more.</p>'+
 '<div class="nyeRaverGrid">'+
-'<div class="nyeRaver"><b>♡ Ears first</b>Earplugs in and fitted before loud music. Step back from speakers and take quiet breaks. Ringing or muffled hearing after is a warning sign.</div>'+
+'<div class="nyeRaver"><b>✦ Ears first</b>Earplugs in and fitted before loud music. Step back from speakers and take quiet breaks. Ringing or muffled hearing after is a warning sign.</div>'+
 '<div class="nyeRaver"><b>✦ Water plus electrolytes</b>Sip water steady and do not force fluids. Eat before doors. During long sweating, add food or an electrolyte drink. If shaky, sit down, tell your buddy, and get medical help if it continues or worsens.</div>'+
-'<div class="nyeRaver"><b>♡ Pace the night</b>Dance, chill, hydrate, breathe. Sit out a song. Feeling off means break now, not after this track.</div>'+
+'<div class="nyeRaver"><b>✦ Pace the night</b>Dance, chill, hydrate, breathe. Sit out a song. Feeling off means break now, not after this track.</div>'+
 '<div class="nyeRaver hot"><b>✦ Overheating</b>Headache, nausea, dizziness, confusion, hot skin, heavy sweating, or sweating that stops can signal dangerous overheating. Stop dancing, move somewhere cooler, loosen or remove extra clothing, wet the skin, fan, and use cold wet cloths. Call 911 for confusion, seizure, fainting, vomiting, or hot dry skin. Do not give fluids to someone confused, vomiting, or unable to wake.</div>'+
-'<div class="nyeRaver"><b>♡ PLUR plus consent</b>Peace, love, unity, respect in real life: ask before touch, photos, or kissing. No clear yes means no. If someone cannot answer and is in danger, get staff or medical help and move them only as needed for safety.</div>'+
+'<div class="nyeRaver"><b>✦ PLUR plus consent</b>Peace, love, unity, respect in real life: ask before touch, photos, or kissing. No clear yes means no. If someone cannot answer and is in danger, get staff or medical help and move them only as needed for safety.</div>'+
 '<div class="nyeRaver"><b>✦ Look out</b>Buddy check ins, share location with someone trusted, notice anyone isolated, crying, vomiting, or being led away.</div>'+
-'<div class="nyeRaver hot"><b>♡ Test strip limits</b>A strip checks only its target substance in the sample tested. It can miss analogs and other substances, can give a false result, and does not measure amount or strength. A result is information, never a green light. Mixing substances raises risk, and alcohol adds risk.</div>'+
+'<div class="nyeRaver hot"><b>✦ Test strip limits</b>A strip checks only its target substance in the sample tested. It can miss analogs and other substances, can give a false result, and does not measure amount or strength. A result is information, never a green light. Mixing substances raises risk, and alcohol adds risk.</div>'+
 '<div class="nyeRaver"><b>✦ Phone plus meet spot</b>Charge before doors. Cable and brick, screenshot ticket and pickup address, pick a dead phone meeting spot and midnight reunion spot.</div>'+
-'<div class="nyeRaver"><b>♡ Coat, gum, comfort</b>Warm coat for line and ride, layers inside, closed shoes with grip. Gum may feel helpful for dry mouth or jaw tension. Blister pads save feet.</div>'+
+'<div class="nyeRaver"><b>✦ Coat, gum, comfort</b>Warm coat for line and ride, layers inside, closed shoes with grip. Gum may feel helpful for dry mouth or jaw tension. Blister pads save feet.</div>'+
 '<div class="nyeRaver"><b>✦ Safer sex</b>Use a new condom for each act. With latex condoms, use water based or silicone based lube. Consent can change or stop anytime. If a condom breaks or was not used, talk with a clinician promptly about STI testing timing, pregnancy prevention, and PEP. PEP must start within 72 hours after a possible HIV exposure.</div>'+
-'<div class="nyeRaver"><b>♡ Aftercare landing</b>Water, electrolytes, gentle food, and sleep. Shower only when steady. Text your buddy tomorrow. Retrieve your car only when sober and rested. Vomiting, trouble waking, or slow breathing needs medical help, not sleep alone.</div>'+
+'<div class="nyeRaver"><b>✦ Aftercare landing</b>Water, electrolytes, gentle food, and sleep. Shower only when steady. Text your buddy tomorrow. Retrieve your car only when sober and rested. Vomiting, trouble waking, or slow breathing needs medical help, not sleep alone.</div>'+
 '<div class="nyeRaver"><b>✦ Leave it better</b>Trash in bins, respect staff and space, ask before posting photos of people, blur faces if anyone is out of it.</div>'+
 '</div>'+
 '<div class="nyeLinks"><a href="health.html">Full raver guide</a><a class="nyeAlt" href="consent.html">Consent culture</a><a class="nyeAlt" href="test-strips.html">Test strips</a><a class="nyeAlt" href="polydrug.html">Mixing risks</a><a class="nyeAlt" href="aftercare.html">Aftercare</a></div>'+
 '</div></details>'+
-'<details id="nyeSecHelp"><summary><span>♡ Substance safety and spiking<span class="nyeSub">Short steps, serious stuff</span></span></summary><div class="nyeBody"><ul>'+
+'<details id="nyeSecHelp"><summary><span>✦ Substance safety and spiking<span class="nyeSub">Short steps, serious stuff</span></span></summary><div class="nyeBody"><ul>'+
 '<li>Eat, sip water, take breaks. Mixing substances raises risk, and alcohol adds risk. A test strip result is never a green light.</li>'+
 '<li>Keep your drink in your hand. Watch it poured or opened yourself. Do not leave it and come back to it.</li>'+
 '<li>Carry naloxone obtained from a pharmacy, clinic, or harm reduction program, and tell your buddy where it is.</li></ul>'+
@@ -303,9 +368,16 @@ card.innerHTML=
 '<div class="nyeStep"><i>3</i><span><strong>Get backup.</strong> Venue staff or security, a friend, a lit public spot. Do not confront alone if it feels unsafe. Call 911 for immediate danger or medical trouble.</span></div>'+
 '<div class="nyeStep"><i>4</i><span><strong>Stay.</strong> Do not leave them alone. If they are breathing and vomiting or unconscious, place them on their side and call 911. Keep them warm unless they feel hot or may be overheating, in which case cool them and call 911. Do not hand an unconscious or vomiting person to a friend instead of medical help.</span></div></div>'+
 '</div></details>'+
+'<details id="nyeSecBuddy"><summary><span>✦ Buddy check timer<span class="nyeSub">30 or 60 minutes, page only</span></span></summary><div class="nyeBody">'+
+'<p>Pick a check in rhythm with your buddy before doors. Timer stays on this page only, nothing is sent anywhere.</p>'+
+'<button type="button" class="nyePillBtn nyeBuddyBtn" data-min="30">30 minutes</button>'+
+'<button type="button" class="nyePillBtn nyeBuddyBtn" data-min="60">60 minutes</button>'+
+'<button type="button" class="nyePillBtn" id="nyeBuddyStop">Stop</button>'+
+'<p class="nyeTimer" id="nyeBuddyOut" aria-live="polite">No timer running</p>'+
+'<p class="nyeFine">When it ends: find your buddy, water, bathroom, phone battery, ride plan still good? Then start it again.</p>'+
+'</div></details>'+
 '<div class="nyeAlert"><strong>Cannot wake up, slow or stopped breathing, gurgling sounds, blue or pale lips:</strong> give naloxone and call 911 without delay. If normal breathing has not returned in 2 to 3 minutes, give a second dose. If the person is breathing, lay them on their side. If breathing is absent or not normal, follow dispatcher instructions and start rescue breathing or CPR if trained. Stay until help arrives.</div>'+
 '<p class="nyeFine">Minnesota law gives limited protection from charge or prosecution for some controlled substance possession, sharing, or use offenses when a helper seeks medical help in good faith for an immediate overdose concern. To qualify, the evidence must come from seeking help, and the helper must give a name and contact information, stay until help arrives or is provided, and cooperate. The person overdosing has separate limited protection for some possession and paraphernalia offenses when the evidence comes from the overdose and need for help. Good faith does not include seeking help during an arrest warrant, search warrant, or lawful search. This is not a promise about arrest, other crimes, or alcohol alone. General information, not legal advice.</p>'+
-'<button type="button" class="nyePillBtn" id="nyeSparkle">Tiny confetti ✦</button>'+
 '<div class="nyeLinks"><a href="venues-guide.html">Venue guide</a><a class="nyeAlt" href="ride-safety.html">Ride safety</a><a class="nyeAlt" href="overdose.html">Overdose response</a><a class="nyeAlt" href="spiking.html">Drink spiking</a></div>'+
 '</div></div>';
 var anchor=document.querySelector('main')||document.querySelector('.container:not(header .container)');
@@ -322,7 +394,7 @@ var toggle=card.querySelector('#nyeToggle'),expand=card.querySelector('#nyeExpan
 function setOpen(open){
 expand.hidden=!open;card.classList.toggle('nyeOpen',open);
 toggle.setAttribute('aria-expanded',open?'true':'false');
-toggle.textContent=open?'Close ♡':'Open ♡';
+toggle.textContent=open?'Close ✦':'Open';
 try{sessionStorage.setItem('nyeWidgetOpen',open?'1':'0');}catch(e){}
 }
 var startOpen=false;
@@ -356,14 +428,18 @@ toggle.addEventListener('click',function(){var opening=expand.hidden;setOpen(ope
 /* Quick actions and in widget section nav */
 var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function goSection(id){
+if(expand.hidden)setOpen(true);
 var target=card.querySelector('#'+id);if(!target)return;
 if(target.tagName==='DETAILS')target.open=true;
-card.querySelectorAll('.nyeNav button').forEach(function(b){
-b.setAttribute('aria-current',b.getAttribute('data-go')===id?'true':'false');});
+card.querySelectorAll('.nyeTabs button').forEach(function(b){
+b.setAttribute('aria-current',b.getAttribute('data-go')===id?'true':'false');
+if(b.getAttribute('data-go')===id){var cr=card.querySelector('#nyeCrumbNow');if(cr)cr.textContent=b.getAttribute('data-crumb');}});
 target.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
 }
 card.querySelectorAll('[data-go]').forEach(function(btn){
 btn.addEventListener('click',function(){goSection(btn.getAttribute('data-go'));});});
+var backTop=card.querySelector('#nyeBackTop');
+if(backTop)backTop.addEventListener('click',function(){card.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});});
 /* Countdown */
 var hEl=card.querySelector('#nyeH'),mEl=card.querySelector('#nyeM'),sEl=card.querySelector('#nyeS'),lab=card.querySelector('#nyeCountLab');
 function pad(n){return (n<10?'0':'')+n;}
@@ -392,7 +468,7 @@ venues.forEach(function(v){v.style.display=(vibe==='all'||(v.getAttribute('data-
 var buddyOut=card.querySelector('#nyeBuddyOut'),buddyTimer=null,buddyEnd=0;
 function buddyTick(){
 var left=Math.ceil((buddyEnd-Date.now())/1000);
-if(left<=0){clearInterval(buddyTimer);buddyTimer=null;buddyOut.textContent='Buddy check time ♡ Find each other, water, phone, ride plan.';
+if(left<=0){clearInterval(buddyTimer);buddyTimer=null;buddyOut.textContent='Buddy check time. Find each other, water, phone, ride plan.';
 if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}
 buddyOut.textContent=pad(Math.floor(left/60))+':'+pad(left%60)+' until buddy check';
 }
@@ -404,36 +480,20 @@ buddyTick();buddyTimer=setInterval(buddyTick,1000);
 card.querySelector('#nyeBuddyStop').addEventListener('click',function(){
 if(buddyTimer)clearInterval(buddyTimer);buddyTimer=null;buddyOut.textContent='No timer running';
 });
-/* Ride checklist, device only */
-var boxes=card.querySelectorAll('.nyeRide'),hearts=card.querySelector('#nyeHearts');
-function rideState(){
-var done=0,saved=[];
-boxes.forEach(function(b){if(b.checked){done++;saved.push(b.value);}});
-hearts.textContent='♥ '.repeat(done)+'♡ '.repeat(boxes.length-done)+(done===boxes.length?' Ride plan locked in.':'');
-var pct=Math.round(done/boxes.length*100);
-var fill=card.querySelector('#nyeProgFill'),pctEl=card.querySelector('#nyeProgPct'),bar=card.querySelector('#nyeProgBar');
-if(fill)fill.style.width=pct+'%';if(pctEl)pctEl.textContent=pct+'%';if(bar)bar.setAttribute('aria-valuenow',pct);
-try{localStorage.setItem('nyeRidePlan',JSON.stringify(saved));}catch(e){}
-}
-try{
-var savedRide=JSON.parse(localStorage.getItem('nyeRidePlan')||'[]');
-boxes.forEach(function(b){b.checked=savedRide.indexOf(b.value)>=0;});
-}catch(e){}
-boxes.forEach(function(b){b.addEventListener('change',rideState);});
-rideState();
-
-/* Subtle confetti, reduced motion safe */
+/* Tiny confetti by tagline only, reduced motion safe */
 card.querySelector('#nyeSparkle').addEventListener('click',function(){
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var wrap=document.createElement('div');wrap.className='nyeConfetti';wrap.setAttribute('aria-hidden','true');
+var host=card.querySelector('.nyeSparkWrap');if(!host)return;
+var wrap=document.createElement('span');wrap.className='nyeConfettiLocal';wrap.setAttribute('aria-hidden','true');
 var colors=['#00f7e0','#ff69b4','#e040fb','#ff9a7a','#ffffff'];
-for(var i=0;i<36;i++){var p=document.createElement('i');
-p.style.left=(Math.random()*100)+'%';
+for(var i=0;i<18;i++){var p=document.createElement('i');
 p.style.background=colors[i%colors.length];
-p.style.animationDelay=(Math.random()*0.7)+'s';
+p.style.setProperty('--lx',(-70+Math.random()*90).toFixed(0)+'px');
+p.style.setProperty('--ly',(28+Math.random()*55).toFixed(0)+'px');
+p.style.animationDelay=(Math.random()*0.25)+'s';
 wrap.appendChild(p);}
-card.querySelector('.nyeIn').appendChild(wrap);
-setTimeout(function(){wrap.remove();},3600);
+host.appendChild(wrap);
+setTimeout(function(){wrap.remove();},1800);
 });
 /* Expiry */
 var ms=EXPIRES_UTC-Date.now();
